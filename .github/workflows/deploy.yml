@@ -35,6 +35,18 @@ jobs:
           expected="D26D2D0231B7C39F92CC738512BA54103519E4405D68B5BD703E9788CA8ECF31"
           test "$actual" = "$expected" || { echo "Unexpected CA fingerprint"; exit 1; }
           cp sadovod_max/handler.py deploy_package/handler.py
+      - name: Diagnose OIDC claims (no token output)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const token = await core.getIDToken();
+            const claims = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString('utf8'));
+            core.info('OIDC issuer: ' + claims.iss);
+            core.info('OIDC audience: ' + claims.aud);
+            core.info('OIDC subject: ' + claims.sub);
+            if (claims.sub !== 'repo:AlbomLab/sadovod-max:ref:refs/heads/main') {
+              core.setFailed('Unexpected OIDC subject');
+            }
       - name: Deploy existing read-only function
         uses: yc-actions/yc-sls-function@v5
         with:
