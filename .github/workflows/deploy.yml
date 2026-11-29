@@ -111,6 +111,6 @@ jobs:
             }
             const result = await invoke.json();
             core.info('GROUP_CHECK: ' + JSON.stringify(result));
-            if (!result.ok || result.group_id !== -81819120849473 || result.group_type !== 'chat') {
+            if (!result.ok || result.group_id !== -81819120849473 || !['chat', 'group'].includes(result.group_type)) {
               core.setFailed('MAX group access or identity not confirmed');
             }
