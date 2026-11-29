@@ -26,3 +26,37 @@ CREATE TABLE IF NOT EXISTS sync_state (
   updated_at_ms Uint64,
   PRIMARY KEY (name)
 );
+
+-- Future scheduled publications: never publish unless approved is true.
+CREATE TABLE IF NOT EXISTS publication_queue (
+  queue_id Utf8 NOT NULL,
+  publish_at_ms Uint64,
+  text Utf8,
+  attachments_json Utf8,
+  status Utf8,
+  approved Bool,
+  max_message_id Utf8,
+  last_error Utf8,
+  updated_at_ms Uint64,
+  PRIMARY KEY (queue_id)
+);
+
+-- Historical snapshots are necessary to calculate period differences.
+CREATE TABLE IF NOT EXISTS statistics_snapshots (
+  observed_at_ms Uint64 NOT NULL,
+  channel_id Int64,
+  subscribers_count Int32,
+  views_total Uint64,
+  posts_count Uint32,
+  PRIMARY KEY (observed_at_ms)
+);
+
+-- Deduplication for outbound personal notifications.
+CREATE TABLE IF NOT EXISTS notification_log (
+  delivery_key Utf8 NOT NULL,
+  recipient_user_id Int64,
+  delivered_at_ms Uint64,
+  max_message_id Utf8,
+  status Utf8,
+  PRIMARY KEY (delivery_key)
+);
