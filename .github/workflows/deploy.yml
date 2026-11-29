@@ -73,3 +73,44 @@ jobs:
           service-account: aje8bpkts4c8tu2t2i56
           secrets: |
             MAX_TOKEN=e6q06ekb0omoi4ijv6oi/latest/token
+      - name: Verify bot access to private MAX group (read-only)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const token = await core.getIDToken();
+            const form = new URLSearchParams({
+              grant_type: 'urn:ietf:params:oauth:grant-type:token-exchange',
+              requested_token_type: 'urn:ietf:params:oauth:token-type:access_token',
+              audience: 'aje2usf7lr71bv51stn8',
+              subject_token: token,
+              subject_token_type: 'urn:ietf:params:oauth:token-type:id_token'
+            });
+            const exchange = await fetch('https://auth.yandex.cloud/oauth/token', {
+              method: 'POST',
+              headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+              body: form
+            });
+            if (!exchange.ok) {
+              core.setFailed('Yandex OIDC exchange failed: HTTP ' + exchange.status);
+              return;
+            }
+            const credentials = await exchange.json();
+            const iamToken = credentials.access_token;
+            core.setSecret(iamToken);
+            const invoke = await fetch('https://functions.yandexcloud.net/d4e8im3oab36blk0kga9', {
+              method: 'POST',
+              headers: {
+                Authorization: 'Bearer ' + iamToken,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({action: 'group_check'})
+            });
+            if (!invoke.ok) {
+              core.setFailed('Authenticated function invocation failed: HTTP ' + invoke.status);
+              return;
+            }
+            const result = await invoke.json();
+            core.info('GROUP_CHECK: ' + JSON.stringify(result));
+            if (!result.ok || result.group_id !== -81819120849473 || result.group_type !== 'chat') {
+              core.setFailed('MAX group access or identity not confirmed');
+            }
