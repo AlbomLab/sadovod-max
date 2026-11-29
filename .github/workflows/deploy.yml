@@ -1,0 +1,55 @@
+name: Deploy MAX diagnostics (read-only)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sadovod_max/handler.py'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: sadovod-max-diagnostics
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.YC_CICD_READY == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Python handler
+        run: python3 -m py_compile sadovod_max/handler.py
+      - name: Download and verify the MAX CA certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p deploy_package
+          curl --fail --location --silent --show-error --retry 3 \
+            https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt \
+            -o deploy_package/russian_trusted_root_ca.pem
+          actual="$(openssl x509 -in deploy_package/russian_trusted_root_ca.pem \
+            -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr 'a-f' 'A-F')"
+          expected="D26D2D0231B7C39F92CC738512BA54103519E4405D68B5BD703E9788CA8ECF31"
+          test "$actual" = "$expected" || { echo "Unexpected CA fingerprint"; exit 1; }
+          cp sadovod_max/handler.py deploy_package/handler.py
+      - name: Deploy existing read-only function
+        uses: yc-actions/yc-sls-function@v5
+        with:
+          yc-sa-id: ${{ vars.YC_DEPLOY_SA_ID }}
+          folder-id: b1gr65vlovetngc4kt2m
+          function-name: sadovod-max-diagnostics
+          runtime: python312
+          memory: 128Mb
+          execution-timeout: '20'
+          entrypoint: handler.handler
+          source-root: deploy_package
+          include: |
+            handler.py
+            russian_trusted_root_ca.pem
+          service-account: aje8bpkts4c8tu2t2i56
+          secrets: |
+            MAX_TOKEN=e6q06ekb0omoi4ijv6oi/latest/token
