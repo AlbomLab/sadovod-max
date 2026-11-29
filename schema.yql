@@ -1,0 +1,28 @@
+-- Private, dedicated database for channel -80754917069377.
+-- Apply only inside sadovod-max YDB; never run against AlbomLab databases.
+CREATE TABLE IF NOT EXISTS posts (
+  message_id Utf8 NOT NULL,
+  channel_id Int64,
+  created_at_ms Uint64,
+  text Utf8,
+  raw_json Utf8,
+  synced_at_ms Uint64,
+  PRIMARY KEY (message_id)
+);
+
+CREATE TABLE IF NOT EXISTS calendar (
+  number Uint32 NOT NULL,
+  planned_date Utf8,
+  topic Utf8,
+  status Utf8,
+  max_message_id Utf8,
+  updated_at_ms Uint64,
+  PRIMARY KEY (number)
+);
+
+CREATE TABLE IF NOT EXISTS sync_state (
+  name Utf8 NOT NULL,
+  value Utf8,
+  updated_at_ms Uint64,
+  PRIMARY KEY (name)
+);
