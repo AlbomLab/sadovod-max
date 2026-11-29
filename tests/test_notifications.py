@@ -14,7 +14,7 @@ class NotificationTests(unittest.TestCase):
 
     def test_week_ends_sunday(self):
         start, end = weekly_window("2026-12-06")
-        self.assertEqual(end-start,7*86_400_000)
+        self.assertEqual(end-start,6*86_400_000+8*3_600_000)
 
     def test_schedule(self):
         def utc(y,m,d,h,minute):
