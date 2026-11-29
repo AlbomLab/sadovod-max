@@ -1,0 +1,31 @@
+{
+  "timezone": "Europe/Moscow",
+  "channel_id": -80754917069377,
+  "bot_id": 570919888,
+  "recipient_user_id": null,
+  "notification_schedule": [
+    {
+      "key": "morning",
+      "local_time": "06:00",
+      "days": "daily",
+      "purpose": "Today's planned post reminder"
+    },
+    {
+      "key": "evening",
+      "local_time": "18:00",
+      "days": "daily",
+      "purpose": "Daily performance delta"
+    },
+    {
+      "key": "weekly",
+      "local_time": "08:00",
+      "days": "sunday",
+      "purpose": "Monday 00:00 through Sunday 08:00 cumulative performance delta"
+    }
+  ],
+  "delivery_enabled": false,
+  "automatic_publication_enabled": false,
+  "approval_required": true,
+  "analytics_basis": "Snapshot deltas of posts views and channel participants, not unique daily viewers",
+  "status": "prepared_only"
+}
