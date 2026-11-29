@@ -44,7 +44,7 @@ jobs:
             core.info('OIDC issuer: ' + claims.iss);
             core.info('OIDC audience: ' + claims.aud);
             core.info('OIDC subject: ' + claims.sub);
-            if (claims.sub !== 'repo:AlbomLab/sadovod-max:ref:refs/heads/main') {
+            if (claims.sub !== 'repo:AlbomLab@360269857/sadovod-max@1476732715:ref:refs/heads/main') {
               core.setFailed('Unexpected OIDC subject');
             }
       - name: Deploy existing read-only function
