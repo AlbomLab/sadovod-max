@@ -22,7 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Verify Python handler
-        run: python3 -m py_compile sadovod_max/handler.py
+        run: |
+          python3 -m py_compile sadovod_max/handler.py sadovod_max/history.py
+          python3 -m unittest discover -s tests -v
       - name: Download and verify the MAX CA certificate
         shell: bash
         run: |
@@ -36,6 +38,7 @@ jobs:
           expected="D26D2D0231B7C39F92CC738512BA54103519E4405D68B5BD703E9788CA8ECF31"
           test "$actual" = "$expected" || { echo "Unexpected CA fingerprint"; exit 1; }
           cp sadovod_max/handler.py deploy_package/handler.py
+          cp sadovod_max/history.py deploy_package/history.py
       - name: Diagnose OIDC claims (no token output)
         uses: actions/github-script@v7
         with:
@@ -61,6 +64,7 @@ jobs:
           source-root: deploy_package
           include: |
             handler.py
+            history.py
             russian_trusted_root_ca.pem
           service-account: aje8bpkts4c8tu2t2i56
           secrets: |
