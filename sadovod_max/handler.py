@@ -1,5 +1,6 @@
 import json
 import os
+import ssl
 import urllib.error
 import urllib.request
 
@@ -14,7 +15,12 @@ def _get(path):
         headers={"Authorization": token, "Accept": "application/json"},
     )
     try:
-        with urllib.request.urlopen(request, timeout=12) as response:
+        with urllib.request.urlopen(
+            request, timeout=12,
+            context=ssl.create_default_context(
+                cafile=os.path.join(os.path.dirname(__file__), "russian_trusted_root_ca.pem")
+            ),
+        ) as response:
             return {"ok": True, "status": response.status, "data": json.load(response)}
     except urllib.error.HTTPError as exc:
         return {"ok": False, "status": exc.code, "error": exc.reason}
