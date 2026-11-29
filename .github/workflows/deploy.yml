@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - 'sadovod_max/handler.py'
+      - 'sadovod_max/history.py'
+      - 'sadovod_max/notifications.py'
+      - 'tests/**'
+      - 'schema.yql'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
@@ -23,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify Python handler
         run: |
-          python3 -m py_compile sadovod_max/handler.py sadovod_max/history.py
+          python3 -m py_compile sadovod_max/handler.py sadovod_max/history.py sadovod_max/notifications.py
           python3 -m unittest discover -s tests -v
       - name: Download and verify the MAX CA certificate
         shell: bash
