@@ -27,5 +27,8 @@
   "automatic_publication_enabled": false,
   "approval_required": true,
   "analytics_basis": "Snapshot deltas of posts views and channel participants, not unique daily viewers",
-  "status": "prepared_only"
+  "status": "group_configured_pending_access_verification",
+  "notification_chat_id": -81819120849473,
+  "notification_destination": "private_group",
+  "group_access_verified": false
 }
