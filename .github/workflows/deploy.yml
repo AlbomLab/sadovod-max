@@ -17,7 +17,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: vars.YC_CICD_READY == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +38,7 @@ jobs:
       - name: Deploy existing read-only function
         uses: yc-actions/yc-sls-function@v5
         with:
-          yc-sa-id: ${{ vars.YC_DEPLOY_SA_ID }}
+          yc-sa-id: aje2usf7lr71bv51stn8
           folder-id: b1gr65vlovetngc4kt2m
           function-name: sadovod-max-diagnostics
           runtime: python312
