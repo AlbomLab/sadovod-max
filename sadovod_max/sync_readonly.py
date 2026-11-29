@@ -82,10 +82,8 @@ def main():
         "posts": posts,
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    os.chmod(OUT, 0o700)
     target = OUT / "max_channel_archive.json"
     target.write_text(json.dumps(export, ensure_ascii=False, indent=2), encoding="utf-8")
-    os.chmod(target, 0o600)
     print("CHANNEL:", chat["title"])
     print("POSTS EXPORTED:", len(posts))
     print("PAGES:", pages)
