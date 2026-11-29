@@ -3,6 +3,9 @@ import os
 import ssl
 import urllib.error
 import urllib.request
+import urllib.parse
+
+from history import CHANNEL_ID, BOT_ID, CHANNEL_TITLE, merge_posts
 
 BASE = "https://platform-api2.max.ru"
 
@@ -37,6 +40,37 @@ def handler(event, context):
             result["bot_name"] = bot.get("name") or bot.get("first_name")
             result["message"] = "MAX authentication succeeded"
         return result
+    if action == "channel_preview":
+        auth = _get("/me")
+        if not auth.get("ok"):
+            return auth
+        if (auth.get("data") or {}).get("user_id") != BOT_ID:
+            return {"ok": False, "error": "Unexpected bot identity"}
+        chat = _get("/chats/" + str(CHANNEL_ID))
+        if not chat.get("ok"):
+            return chat
+        info = chat.get("data") or {}
+        if info.get("type") != "channel" or info.get("title") != CHANNEL_TITLE:
+            return {"ok": False, "error": "Unexpected channel identity"}
+        params = urllib.parse.urlencode({"chat_id": CHANNEL_ID, "count": 20})
+        result = _get("/messages?" + params)
+        if not result.get("ok"):
+            return result
+        messages = (result.get("data") or {}).get("messages") or []
+        posts = merge_posts([messages])
+        return {
+            "ok": True,
+            "status": 200,
+            "channel_id": CHANNEL_ID,
+            "channel_title": CHANNEL_TITLE,
+            "posts_count": len(posts),
+            "posts": [
+                {"message_id": p["message_id"], "created_at_ms": p["created_at_ms"],
+                 "text_preview": p["text"][:160]}
+                for p in posts
+            ],
+            "read_only": True,
+        }
     if action == "updates":
         result = _get("/updates?limit=30&timeout=0")
         if result.get("ok"):
