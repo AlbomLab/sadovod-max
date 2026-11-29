@@ -1,4 +1,5 @@
 name: Deploy MAX diagnostics (read-only)
+# OIDC federation subject has been corrected for this repository.
 on:
   push:
     branches: [main]
