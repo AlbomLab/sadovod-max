@@ -40,6 +40,19 @@ def handler(event, context):
             result["bot_name"] = bot.get("name") or bot.get("first_name")
             result["message"] = "MAX authentication succeeded"
         return result
+    if action == "group_check":
+        group_id = -81819120849473
+        check = _get("/chats/" + str(group_id))
+        if not check.get("ok"):
+            return check
+        info = check.get("data") or {}
+        return {
+            "ok": True, "status": 200,
+            "group_id": group_id,
+            "group_type": info.get("type"),
+            "group_title": info.get("title"),
+            "read_only": True,
+        }
     if action == "channel_preview":
         auth = _get("/me")
         if not auth.get("ok"):
