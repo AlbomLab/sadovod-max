@@ -1,0 +1,147 @@
+{
+  "channel_id": -80754917069377,
+  "timezone": "Europe/Moscow",
+  "note": "Draft planning metadata only. Dates and statuses are not confirmed by MAX. Numbers not supplied are intentionally omitted. No publication automation.",
+  "items": [
+    {
+      "number": 1,
+      "date": "2026-12-01",
+      "topic": "Знакомство с иргой",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 2,
+      "date": "2026-12-04",
+      "topic": "Виноград: куст, дерево или лиана",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 3,
+      "date": "2026-12-08",
+      "topic": "Опрос: Интерпрайс или Энтерпрайз?",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 4,
+      "date": "2026-12-09",
+      "topic": "Правильное название сорта яблони",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 5,
+      "date": "2026-12-11",
+      "topic": "Памятка: инструменты садовода",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 6,
+      "date": "2026-12-15",
+      "topic": "История об укрытии инжира",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 7,
+      "date": "2026-12-16",
+      "topic": "Актинидия в саду",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 8,
+      "date": "2026-12-18",
+      "topic": "Любимые осенние сорта яблок",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 9,
+      "date": "2026-12-22",
+      "topic": "Зимний покой деревьев",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 10,
+      "date": "2026-12-24",
+      "topic": "Как сохранить урожай",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 11,
+      "date": "2026-12-28",
+      "topic": "Памятка по обрезке",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 12,
+      "date": "2026-12-31",
+      "topic": "Итоги года",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 14,
+      "date": "2027-01-07",
+      "topic": "Знакомство с сортом яблони (уточнить)",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 16,
+      "date": "2027-01-14",
+      "topic": "Знакомство с сортом яблони (уточнить)",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 18,
+      "date": "2027-01-20",
+      "topic": "Памятка: авокадо",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 21,
+      "date": "2027-01-29",
+      "topic": "Знакомство с сортом яблони (уточнить)",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 23,
+      "date": "2027-02-05",
+      "topic": "Знакомство с сортом яблони (уточнить)",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 25,
+      "date": "2027-02-10",
+      "topic": "Памятка: формы яблонь",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 28,
+      "date": "2027-02-19",
+      "topic": "Знакомство с сортом яблони (уточнить)",
+      "status": "unverified",
+      "max_message_id": null
+    },
+    {
+      "number": 30,
+      "date": "2027-02-24",
+      "topic": "Календарь ухода за карликовыми яблонями",
+      "status": "unverified",
+      "max_message_id": null
+    }
+  ]
+}
