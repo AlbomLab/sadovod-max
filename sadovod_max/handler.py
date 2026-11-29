@@ -32,6 +32,16 @@ def _get(path):
 
 def handler(event, context):
     action = event.get("action", "health") if isinstance(event, dict) else "health"
+    # Authenticated HTTP calls supply a request envelope rather than a direct invoke payload.
+    if action == "health" and isinstance(event, dict):
+        body = event.get("body")
+        if isinstance(body, str):
+            try:
+                request_body = json.loads(body)
+                if isinstance(request_body, dict):
+                    action = request_body.get("action", "health")
+            except (ValueError, TypeError):
+                pass
     if action == "health":
         result = _get("/me")
         if result.get("ok"):
