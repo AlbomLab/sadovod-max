@@ -16,8 +16,12 @@ def daily_window(day):
     return int(start.timestamp() * 1000), int(stop.timestamp() * 1000)
 
 def weekly_window(sunday):
-    end = datetime.fromisoformat(sunday).replace(tzinfo=TZ) + timedelta(days=1)
-    start = end - timedelta(days=7)
+    # Sunday 08:00 report: previous Monday 00:00 through Sunday 08:00.
+    date = datetime.fromisoformat(sunday).replace(tzinfo=TZ)
+    if date.weekday() != 6:
+        raise ValueError('Weekly reporting date must be Sunday')
+    start = date - timedelta(days=6)
+    end = date.replace(hour=8)
     return int(start.timestamp() * 1000), int(end.timestamp() * 1000)
 
 def post_views(message):
