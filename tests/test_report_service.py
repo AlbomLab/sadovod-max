@@ -9,6 +9,15 @@ class ReportsTest(unittest.TestCase):
     def test_dedupes_posts(self):
         self.assertEqual(publication_count([msg("x",100),msg("x",100),msg("y",200)],0,300),2)
 
+    def test_normalized_history_is_counted_once(self):
+        history=[
+            {"message_id": "m1", "created_at_ms": 100},
+            {"message_id": "m1", "created_at_ms": 100},
+            {"message_id": "m2", "created_at_ms": 200},
+            {"message_id": "m3", "created_at_ms": 400}
+        ]
+        self.assertEqual(publication_count(history, 0, 300), 2)
+
     def test_baseline_requires_prior_timestamp(self):
         self.assertIsNone(most_recent_baseline([{"observed_at_ms":200}],100))
 
