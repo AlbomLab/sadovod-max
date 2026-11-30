@@ -106,7 +106,7 @@ jobs:
               body: JSON.stringify({action: 'group_check'})
             });
             if (!invoke.ok) {
-              core.setFailed('Authenticated function invocation failed: HTTP ' + invoke.status);
+              core.setFailed('Authenticated group-check invocation failed: HTTP ' + invoke.status);
               return;
             }
             const result = await invoke.json();
