@@ -10,7 +10,7 @@
 - Channel ID: `-80754917069377`.
 - Transport implementation: `sadovod_max/max_delivery.py`; no message sent during development.
 - Source of token: runtime Lockbox environment variable `MAX_TOKEN`.
-- Timezone: Europe/Moscow. 06:00 daily reminder, 18:00 daily report, Sunday 08:00 weekly report.
+- Timezone: Europe/Moscow. 18:00 daily combined day report plus tomorrow's scheduled post, and Sunday 08:00 additional weekly report. No daily morning reminder.
 - Use a YDB outbox with unique delivery_key, retry for failed sends, and a complete audit of attempts and responses. Guard against duplicate timer invocations with an atomic claim/lease, not a check-then-send race.
 - A scheduled post must be explicitly approved; no automatic publishing is currently enabled.
 - Derive view/subscriber deltas only after taking periodic snapshots. Do not invent day/week metrics before snapshots exist.
