@@ -14,12 +14,21 @@ except ImportError:
 MSK = ZoneInfo("Europe/Moscow")
 
 def publication_count(posts, start_ms, end_ms):
+    """Count unique published channel messages in a period.
+
+    Supports both raw MAX messages and normalized history records persisted
+    in YDB. A calendar draft is never counted as a publication.
+    """
     ids = set()
     for post in posts:
-        timestamp = post.get("timestamp")
+        timestamp = post.get("created_at_ms", post.get("timestamp"))
         body = post.get("body") or {}
-        message_id = body.get("mid")
-        if message_id and isinstance(timestamp, int) and start_ms <= timestamp < end_ms:
+        message_id = post.get("message_id") or body.get("mid")
+        if (
+            message_id is not None
+            and type(timestamp) is int
+            and start_ms <= timestamp < end_ms
+        ):
             ids.add(str(message_id))
     return len(ids)
 
