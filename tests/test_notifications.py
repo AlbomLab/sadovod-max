@@ -23,6 +23,9 @@ class NotificationTests(unittest.TestCase):
         self.assertTrue(should_run("evening",utc(2026,12,1,15,0)))
         self.assertTrue(should_run("weekly",utc(2026,12,6,5,0)))
         self.assertFalse(should_run("weekly",utc(2026,12,7,5,0)))
+        self.assertTrue(should_run("evening",utc(2026,12,1,15,7)))
+        self.assertFalse(should_run("evening",utc(2026,12,1,15,10)))
+        self.assertTrue(should_run("weekly",utc(2026,12,6,5,9)))
 
     def test_missing_snapshot_not_faked(self):
         self.assertIsNone(delta(None,3))
