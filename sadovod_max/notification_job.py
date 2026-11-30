@@ -49,9 +49,11 @@ def run_notification(
     if outbox is None or transport is None:
         raise NotificationNotReady("Outbox and transport are required")
     key = delivery_key(slot, now)
+    # Build the message before reserving the delivery slot.
+    # A formatting failure must not strand an outbox claim.
+    text = make_report(slot, now, posts, current_snapshot, snapshots, calendar)
     if not outbox.claim(key):
         return {"ok": True, "status": "already_claimed", "sent": False, "key": key}
-    text = make_report(slot, now, posts, current_snapshot, snapshots, calendar)
     try:
         result = transport(destination_chat_id, text)
     except Exception as exc:
