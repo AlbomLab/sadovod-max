@@ -6,7 +6,10 @@ Without a baseline, figures are reported as unavailable, never invented.
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
-from notifications import format_evening_digest, format_statistics, weekly_window, daily_window
+try:
+    from .notifications import format_evening_digest, format_statistics, weekly_window, daily_window
+except ImportError:
+    from notifications import format_evening_digest, format_statistics, weekly_window, daily_window
 
 MSK = ZoneInfo("Europe/Moscow")
 
