@@ -2,7 +2,7 @@
 import unittest
 from datetime import datetime, timezone
 from sadovod_max.notifications import (
-    daily_window, weekly_window, format_today_notice, format_statistics,
+    daily_window, weekly_window, format_tomorrow_notice, format_evening_digest, format_statistics,
     should_run, delta
 )
 
@@ -19,7 +19,7 @@ class NotificationTests(unittest.TestCase):
     def test_schedule(self):
         def utc(y,m,d,h,minute):
             return datetime(y,m,d,h,minute,tzinfo=timezone.utc)
-        self.assertTrue(should_run("morning",utc(2026,12,1,3,0)))
+        self.assertFalse(should_run("morning",utc(2026,12,1,3,0)))
         self.assertTrue(should_run("evening",utc(2026,12,1,15,0)))
         self.assertTrue(should_run("weekly",utc(2026,12,6,5,0)))
         self.assertFalse(should_run("weekly",utc(2026,12,7,5,0)))
@@ -30,9 +30,12 @@ class NotificationTests(unittest.TestCase):
         self.assertIn("недоступен",report)
         self.assertIn("120",report)
 
-    def test_morning(self):
+    def test_evening_tomorrow(self):
         rows=[{"date":"2026-12-01","number":1,"time":"11:00","topic":"Ирга","status":"approved"}]
-        self.assertIn("Ирга",format_today_notice("2026-12-01",rows))
+        self.assertIn("Ирга",format_tomorrow_notice("2026-11-30",rows))
+        self.assertIn("Ирга",format_evening_digest("2026-11-30", 1, 12, 2, 120, rows))
+        self.assertIn("Новых публикаций: 1",format_evening_digest("2026-11-30", 1, 12, 2, 120, rows))
+        self.assertIn("не запланировано",format_tomorrow_notice("2026-12-01",rows))
 
 if __name__=="__main__":
     unittest.main()
