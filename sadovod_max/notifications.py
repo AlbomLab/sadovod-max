@@ -38,15 +38,20 @@ def delta(now, before):
         return None
     return now - before
 
-def format_today_notice(day, rows):
-    posts = [x for x in rows if x.get("date") == day and x.get("status") not in ("cancelled", "published")]
-    title = f"Доброе утро! План канала на {day}:"
+def format_tomorrow_notice(today, rows):
+    """Preview tomorrow's calendar; status remains explicit until confirmed."""
+    tomorrow = (datetime.fromisoformat(today).date() + timedelta(days=1)).isoformat()
+    posts = [x for x in rows if x.get("date") == tomorrow and x.get("status") not in ("cancelled", "published")]
     if not posts:
-        return title + "\nПубликаций на сегодня не запланировано."
-    lines = [title]
-    for row in sorted(posts, key=lambda x: (x.get("time", "12:00"), x.get("number", 0))):
-        lines.append(f"• {row.get('time', 'время не указано')} — {row.get('topic', 'Без названия')} ({row.get('status', 'не проверено')})")
-    return "\n".join(lines)
+        return f"План на завтра ({tomorrow}): публикаций не запланировано."
+    lines = [f"План на завтра ({tomorrow}):"]
+    for row in sorted(posts, key=lambda x: (x.get("time") or "99:99", x.get("number", 0))):
+        when = (row.get("time") or "время не указано")
+        lines.append(f"• {when} — {row.get('topic', 'Без названия')} (статус: {row.get('status', 'не подтверждён')})")
+    return "\\n".join(lines)
+
+def format_evening_digest(today, posts_count, views_delta, subscribers_delta, subscribers_now, rows):
+    return format_statistics("за день", posts_count, views_delta, subscribers_delta, subscribers_now) + "\\n\\n" + format_tomorrow_notice(today, rows)
 
 def format_statistics(label, posts_count, views_delta, subscribers_delta, subscribers_now):
     lines = [f"Садовод на Короткой — статистика {label}",
@@ -59,8 +64,6 @@ def format_statistics(label, posts_count, views_delta, subscribers_delta, subscr
 def should_run(slot, current):
     """Schedule checks on Moscow local wall clock time."""
     local = current.astimezone(TZ)
-    if slot == "morning":
-        return local.hour == 6 and local.minute == 0
     if slot == "evening":
         return local.hour == 18 and local.minute == 0
     if slot == "weekly":
