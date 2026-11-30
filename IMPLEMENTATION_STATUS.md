@@ -25,3 +25,12 @@
 - Never share an unauthenticated API endpoint for personal/channel data.
 - Keep any new YDB in folder `sadovod-max` `b1gr65vlovetngc4kt2m`, not in AlbomLab/CRM.
 - Prefer idempotent updates and verifiable read-only checks before enabling timers.
+
+## Update 2026-11-30
+- Implemented evening digest formatting (18:00 Moscow) with tomorrow's planned item, plus Sunday 08:00 weekly report; removed daily 06:00 reminder.
+- Added pure aggregate module `sadovod_max/report_service.py` and tests. No snapshots are fabricated; missing baseline displays unavailable.
+- Added direct MAX group delivery transport copied conceptually from AlbomLab Pro and CRM, currently uncalled in production.
+- Group destination `-81819120849473` configured but bot group read/write not verified end to end.
+- IMPORTANT: `.github/workflows/deploy.yml` currently contains malformed YAML in diagnostic step; deployment does not run. GitHub connector has blocked attempted in-place repairs; this must be fixed before cloud rollout.
+- YDB/trigger creation remains blocked by lack of cloud admin IAM permissions for deployed GitHub service account. No new DB or triggers created.
+- All notification delivery and automatic publication remain disabled.
