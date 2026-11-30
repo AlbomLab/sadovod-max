@@ -48,10 +48,10 @@ def format_tomorrow_notice(today, rows):
     for row in sorted(posts, key=lambda x: (x.get("time") or "99:99", x.get("number", 0))):
         when = (row.get("time") or "время не указано")
         lines.append(f"• {when} — {row.get('topic', 'Без названия')} (статус: {row.get('status', 'не подтверждён')})")
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 def format_evening_digest(today, posts_count, views_delta, subscribers_delta, subscribers_now, rows):
-    return format_statistics("за день", posts_count, views_delta, subscribers_delta, subscribers_now) + "\\n\\n" + format_tomorrow_notice(today, rows)
+    return format_statistics("за день", posts_count, views_delta, subscribers_delta, subscribers_now) + "\n\n" + format_tomorrow_notice(today, rows)
 
 def format_statistics(label, posts_count, views_delta, subscribers_delta, subscribers_now):
     lines = [f"Садовод на Короткой — статистика {label}",
