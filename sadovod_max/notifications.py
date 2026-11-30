@@ -62,10 +62,14 @@ def format_statistics(label, posts_count, views_delta, subscribers_delta, subscr
     return "\n".join(lines)
 
 def should_run(slot, current):
-    """Schedule checks on Moscow local wall clock time."""
+    """Allow a short delay for Cloud trigger delivery and retries.
+
+    The durable delivery key prevents repeat sends within the window.
+    """
     local = current.astimezone(TZ)
+    minutes = local.hour * 60 + local.minute
     if slot == "evening":
-        return local.hour == 18 and local.minute == 0
+        return 18 * 60 <= minutes < 18 * 60 + 10
     if slot == "weekly":
-        return local.weekday() == 6 and local.hour == 8 and local.minute == 0
+        return local.weekday() == 6 and 8 * 60 <= minutes < 8 * 60 + 10
     return False
